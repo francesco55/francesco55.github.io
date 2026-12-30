@@ -197,5 +197,28 @@
 
   \resumeSubHeadingListEnd
 
+
+%-----------PROJECTS-----------
+\section{Projects}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+      {\textbf{Parameter-Efficient Context Extension of Language Models} $|$ \emph{PyTorch, Hugging Face}}{Fall 2026}
+      \resumeItemListStart
+        \resumeItem{Extended OLMo-2-1B's context from 4k to 16k tokens in a team of 3 by training only 16.9K positional parameters, raising retrieval accuracy from 24\% (tuned YaRN) to 57\%, versus 63\% for LoRA with 6M parameters}
+        \resumeItem{Implemented per-head learnable rotary embeddings in PyTorch and a GPU cluster pipeline for training and testing}
+        \resumeItem{Diagnosed a silent bug where bf16 weights rounded away small optimizer updates; fixed it with fp32 master weights}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Looped Transformer Refiner for Satellite Image Segmentation} $|$ \emph{PyTorch, DINOv2}}{Fall 2026}
+      \resumeItemListStart
+        \resumeItem{Designed a 4.3M-parameter looped transformer in a team of 3 that refines road masks from a frozen DINOv2 baseline, improving validation segmentation quality from 55.6 to 61.7 and Boundary IoU from 10.1 to 17.7}
+        \resumeItem{Discovered that models trained with a topology loss (clDice) gamed it with one-pixel holes; removed it from training}
+        \resumeItem{Attributed a validation-test gap to neighboring images leaking across random folds, as tiles had no city labels}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
 %-------------------------------------------
 \end{document}
