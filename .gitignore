@@ -19,3 +19,15 @@ vendor
 # Python bytecode from bin/ helper scripts
 __pycache__/
 *.pyc
+
+# LaTeX build artifacts (keep only the .tex source and compiled .pdf)
+assets/pdf/resume/**/*.aux
+assets/pdf/resume/**/*.bbl
+assets/pdf/resume/**/*.blg
+assets/pdf/resume/**/*.fdb_latexmk
+assets/pdf/resume/**/*.fls
+assets/pdf/resume/**/*.log
+assets/pdf/resume/**/*.out
+assets/pdf/resume/**/*.synctex*
+assets/pdf/resume/**/*.toc
+assets/pdf/resume/**/*.xdv
