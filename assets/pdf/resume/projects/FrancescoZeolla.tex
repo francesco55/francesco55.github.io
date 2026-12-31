@@ -137,10 +137,11 @@
 \section{Skills}
  \resumeSubHeadingListStart
     {\item{
-     \textbf{Languages}{: Python $|$ SQL (T-SQL) $|$ Go $|$ Java $|$ R} \\
+     %\textbf{Languages}{: Python $|$ SQL (T-SQL) $|$ Go $|$ Java $|$ R} \\
+     \textbf{Languages \& Tools}{: Python $|$ SQL (T-SQL) $|$ Go $|$ Java $|$ R $|$ Git $|$ Linux/Bash $|$ CI/CD $|$ SGE} \\
      \textbf{Machine Learning}{: PyTorch $|$ Hugging Face $|$ LLM Fine-Tuning (LoRA) $|$ NLP $|$ Computer Vision $|$ Vector Search (FAISS)} \\
-     \textbf{Data \& Cloud}{: AWS $|$ Azure $|$ Microsoft SQL Server $|$ Distributed Systems $|$ Stream Processing} \\
-     \textbf{Tools}{: Git $|$ Linux/Bash $|$ CI/CD $|$ SGE}
+     \textbf{Data \& Cloud}{: AWS $|$ Azure $|$ Microsoft SQL Server $|$ Distributed Systems $|$ Stream Processing}
+     %\textbf{Tools}{: Git $|$ Linux/Bash $|$ CI/CD $|$ SGE}
     }}
 \resumeSubHeadingListEnd
 
@@ -156,8 +157,9 @@
         %\resumeItem{Developing a distributed approximate nearest neighbor (ANN) vector search system in Go on a real-time stream-processing engine, integrating unkeyed vector state into the engine's keyed-state architecture}
         %\resumeItem{Extending Meta's FAISS C API and Go bindings to split one globally clustered IVF index across worker nodes, so each query searches only the shards that hold its nearest clusters}
         %\resumeItem{Automated parameter-sweep benchmarks on a multi-node cluster to locate bottlenecks and guide design changes, reaching 3--5$\times$ higher throughput from 1 to 8 nodes with no loss in recall}
-        \resumeItem{Built a real-time vector search application in Go and FAISS for a distributed dataflow system (paper under review), using HNSW to route inserts and queries to IVF clusters across nodes}
-        \resumeItem{Embedded StackExchange posts with nomic-embed-text-v1.5 and clustered them into an 85M-event stream}
+        %\resumeItem{Built a real-time vector search application in Go and FAISS for a distributed dataflow system (paper under review), using HNSW to route inserts and queries to IVF clusters across nodes}
+        %\resumeItem{Embedded StackExchange posts with nomic-embed-text-v1.5 and clustered them into an 85M-event stream}
+        \resumeItem{Built a real-time vector search application in Go and FAISS on 85M embedded StackExchange events for a distributed dataflow system (paper under review), using HNSW to route inserts and queries to IVF clusters across nodes}
         \resumeItem{Ensured point-in-time correct retrieval with watermarks and timestamp filters, preventing temporal leakage}
         \resumeItem{Conducted AWS experiments, tuning cluster count, clusters probed, and watermark interval for recall and throughput}
         \resumeItem{Achieved over 6$\times$ the throughput of a distributed Milvus-based pipeline at equal recall (above 0.9 Recall@10)}
@@ -205,9 +207,17 @@
     \resumeProjectHeading
       {\textbf{Parameter-Efficient Context Extension of Language Models} $|$ \emph{PyTorch, Hugging Face}}{Fall 2026}
       \resumeItemListStart
-        \resumeItem{Extended OLMo-2-1B's context from 4k to 16k tokens in a team of 3 by training only 16.9K positional parameters, raising retrieval accuracy from 24\% (tuned YaRN) to 57\%, versus 63\% for LoRA with 6M parameters}
-        \resumeItem{Implemented per-head learnable rotary embeddings in PyTorch and a GPU cluster pipeline for training and testing}
-        \resumeItem{Diagnosed a silent bug where bf16 weights rounded away small optimizer updates; fixed it with fp32 master weights}
+        \resumeItem{Extended OLMo-2-1B's context from 4k to 16k tokens in a team of 3 by training only 16.9K positional parameters, raising 16k retrieval accuracy from 24\% (tuned YaRN) to 57\%, versus 63\% for LoRA with 6M parameters}
+        %\resumeItem{Implemented per-head learnable rotary embeddings in PyTorch and a GPU cluster pipeline for training and testing}
+        %\resumeItem{Diagnosed a silent bug where bf16 weights rounded away small optimizer updates; fixed it with fp32 master weights}
+        %\resumeItem{Modified Hugging Face's OLMo-2 attention in PyTorch so each head learns its own rotary (RoPE) frequencies and attention temperature}
+        \resumeItem{Modified OLMo-2's attention in PyTorch so each head learns its own rotary (RoPE) frequencies and temperature}
+        % 1. Result: Extended OLMo-2-1B's context 4× (4k to 16k tokens) in a team of 3 by training only 16.9K positional parameters, raising 16k retrieval accuracy from 24% (tuned YaRN) to 57%, versus 63% for LoRA with 6M parameters
+        % 2. PyTorch and RoPE: Modified Hugging Face's OLMo-2 attention in PyTorch so each head learns its own rotary (RoPE) frequencies and attention temperature, with tests confirming it matched the original model before training
+        % 3. Experimental design: Designed controlled comparisons of frozen-backbone, LoRA, and full fine-tuning (17K to 1.48B trained parameters), using the same data and starting point, 3 seeds, and held-out tests
+        % 4. Debugging: Diagnosed a silent mixed-precision bug that left over 80% of weights unchanged during full fine-tuning; fixed it with fp32 master weights and reran the affected experiments
+        % 5. Reading training: Added retrieval checks during training after finding that two runs with nearly identical validation loss scored 10% and 98% on 16k retrieval, changing how the team selected models
+        % 6. Pipeline: Built a one-command GPU cluster pipeline that chains training sweeps, model selection, and testing on 12,000 retrieval prompts per model
       \resumeItemListEnd
 
     \resumeProjectHeading
