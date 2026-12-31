@@ -1,0 +1,241 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item{
+    {#1\par\vspace{-3pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{0pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{#3} & \textit{ #4} \\
+    \end{tabular*}\vspace{-4pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{#1} & \textit{ #2} \\
+    \end{tabular*}\vspace{-4pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      #1 & #2 \\
+    \end{tabular*}\vspace{-4pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Francesco Zeolla} \\ \vspace{4pt}
+     Boston, MA $|$ 914-841-0025 $|$ \href{mailto:fdzeolla@gmail.com}{\underline{fdzeolla@gmail.com}} $|$
+    \href{https://linkedin.com/in/francesco-zeolla}{\underline{linkedin.com/in/francesco-zeolla}} $|$
+    \href{https://github.com/francesco55}{\underline{github.com/francesco55}}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Master of Science in Computer Science}{May 2027}
+      {Boston University, Graduate School of Arts and Sciences}{Boston, MA}
+      \resumeItemListStart
+        \resumeItem{Coursework: Mathematical Principles of Machine Learning $|$ Deep Learning $|$ NLP Seminar  \hfill GPA: 3.95/4.00}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Bachelor of Science in Operations \& Information Management and Marketing}{May 2022}
+      {Georgetown University, McDonough School of Business}{Washington, DC}
+      \resumeItemListStart
+        \resumeItem{Minors: Computer Science $|$ Math \hfill \emph{Summa Cum Laude}}
+        \resumeItem{Coursework: Advanced Regression Methods $|$ Data Science $|$ Artificial Intelligence $|$ Linear Algebra \hfill GPA: 3.95/4.00}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------SKILLS-----------
+\section{Skills}
+ \resumeSubHeadingListStart
+    {\item{
+     %\textbf{Languages}{: Python $|$ SQL (T-SQL) $|$ Go $|$ Java $|$ R} \\
+     \textbf{Languages \& Tools}{: Python $|$ SQL (T-SQL) $|$ Go $|$ Java $|$ R $|$ Git $|$ Linux/Bash $|$ CI/CD $|$ SGE} \\
+     \textbf{Machine Learning}{: PyTorch $|$ Hugging Face $|$ LLM Fine-Tuning (LoRA) $|$ NLP $|$ Computer Vision $|$ Vector Search (FAISS)} \\
+     \textbf{Data \& Cloud}{: AWS $|$ Azure $|$ Microsoft SQL Server $|$ Distributed Systems $|$ Stream Processing}
+     %\textbf{Tools}{: Git $|$ Linux/Bash $|$ CI/CD $|$ SGE}
+    }}
+\resumeSubHeadingListEnd
+
+
+%-----------WORK & RESEARCH EXPERIENCE-----------
+\section{Work \& Research Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Graduate Research Assistant}{May 2026 -- Current}
+      {Boston University - CASP Systems Lab}{Boston, MA}
+      \resumeItemListStart
+        %\resumeItem{Developing a distributed approximate nearest neighbor (ANN) vector search system in Go on a real-time stream-processing engine, integrating unkeyed vector state into the engine's keyed-state architecture}
+        %\resumeItem{Extending Meta's FAISS C API and Go bindings to split one globally clustered IVF index across worker nodes, so each query searches only the shards that hold its nearest clusters}
+        %\resumeItem{Automated parameter-sweep benchmarks on a multi-node cluster to locate bottlenecks and guide design changes, reaching 3--5$\times$ higher throughput from 1 to 8 nodes with no loss in recall}
+        %\resumeItem{Built a real-time vector search application in Go and FAISS for a distributed dataflow system (paper under review), using HNSW to route inserts and queries to IVF clusters across nodes}
+        %\resumeItem{Embedded StackExchange posts with nomic-embed-text-v1.5 and clustered them into an 85M-event stream}
+        \resumeItem{Built a real-time vector search application in Go and FAISS on 85M embedded StackExchange events for a distributed dataflow system (paper under review), using HNSW to route inserts and queries to IVF clusters across nodes}
+        \resumeItem{Ensured point-in-time correct retrieval with watermarks and timestamp filters, preventing temporal leakage}
+        \resumeItem{Conducted AWS experiments, tuning cluster count, clusters probed, and watermark interval for recall and throughput}
+        \resumeItem{Achieved over 6$\times$ the throughput of a distributed Milvus-based pipeline at equal recall (above 0.9 Recall@10)}
+      \resumeItemListEnd
+
+       \resumeSubheading
+      {Research Assistant}{June 2025 -- December 2025}
+      {Lehman College CUNY}{New York, NY}
+      \resumeItemListStart
+        \resumeItem{Developed and analyzed mechanisms for kidney exchange that produce core-stable matchings, where no group of patients can do better by swapping among themselves, combining algorithm design and game theory}
+        \resumeItem{Helped prove a tight worst-case bound on the transplants sacrificed for stability (paper accepted at WINE 2026)}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Junior Database Developer}{February 2024 -- July 2025}
+      {KCIC}{Washington, DC}
+      \resumeItemListStart
+        \resumeItem{Partnered with a Senior DBA to strategize and implement database design decisions in Microsoft SQL Server to improve performance and optimize feature implementation in an agile CI/CD environment}
+        %\resumeItem{Partnered with a Senior DBA to strategize and implement database design decisions in Microsoft SQL Server}
+        %\resumeItem{Strategized and implemented Microsoft SQL Server database design alongside a Senior DBA on a 15-person tech team}
+        %\resumeItem{Strategized and implemented database design decisions in Microsoft SQL Server to improve performance and optimize feature implementation in an agile CI/CD environment with a Senior DBA on a tech team of 15 people}
+        \resumeItem{Collaborated with consulting, software, and executive teams to unify schemas across 80 databases, enabling most features to be built once and deployed across client teams, with carveouts for non-unified clients}
+        \resumeItem{Transitioned 120 databases containing PII from virtual machines to Azure SQL Managed Instances, automating the lift-and-shift in PowerShell to reduce downtime for KCIC's client-facing claims and policy website, \emph{Ligado}}
+        \resumeItem{Developed custom query monitoring with SQL Query Store, detecting critical runtime errors before production}
+        \resumeItem{Refactored SQL objects to optimize performance, improving query runtime by up to 95\%}
+        %\resumeItem{Refactored SQL objects in an agile CI/CD environment, improving query runtime by up to 95\%}
+        \resumeItem{Led 2-week slate of daily SQL trainings for newly hired consultants and hosted weekly office hours}      
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Consultant}{August 2022 -- February 2024}{KCIC}{Washington, DC}
+      \resumeItemListStart
+        \resumeItem{Advised 5 clients on live insurance claims and policy data, automating recurring reports and manual processes}
+        \resumeItem{Built a SQL search database of 400,000 policy documents for a Fortune 100 client, cutting human review by 99\%}
+        \resumeItem{Led a team repairing a nonprofit client's outdated database system; trained and mentored 4 first-year consultants}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+      {\textbf{Parameter-Efficient Context Extension of Language Models} $|$ \emph{PyTorch, Hugging Face}}{Fall 2026}
+      \resumeItemListStart
+        \resumeItem{Extended OLMo-2-1B's context from 4k to 16k tokens in a team of 3 by training only 16.9K positional parameters, raising 16k retrieval accuracy from 24\% (tuned YaRN) to 57\%, versus 63\% for LoRA with 6M parameters}
+        %\resumeItem{Implemented per-head learnable rotary embeddings in PyTorch and a GPU cluster pipeline for training and testing}
+        %\resumeItem{Diagnosed a silent bug where bf16 weights rounded away small optimizer updates; fixed it with fp32 master weights}
+        %\resumeItem{Modified Hugging Face's OLMo-2 attention in PyTorch so each head learns its own rotary (RoPE) frequencies and attention temperature}
+        \resumeItem{Modified OLMo-2's attention in PyTorch so each head learns its own rotary (RoPE) frequencies and temperature}
+        % 1. Result: Extended OLMo-2-1B's context 4× (4k to 16k tokens) in a team of 3 by training only 16.9K positional parameters, raising 16k retrieval accuracy from 24% (tuned YaRN) to 57%, versus 63% for LoRA with 6M parameters
+        % 2. PyTorch and RoPE: Modified Hugging Face's OLMo-2 attention in PyTorch so each head learns its own rotary (RoPE) frequencies and attention temperature, with tests confirming it matched the original model before training
+        % 3. Experimental design: Designed controlled comparisons of frozen-backbone, LoRA, and full fine-tuning (17K to 1.48B trained parameters), using the same data and starting point, 3 seeds, and held-out tests
+        % 4. Debugging: Diagnosed a silent mixed-precision bug that left over 80% of weights unchanged during full fine-tuning; fixed it with fp32 master weights and reran the affected experiments
+        % 5. Reading training: Added retrieval checks during training after finding that two runs with nearly identical validation loss scored 10% and 98% on 16k retrieval, changing how the team selected models
+        % 6. Pipeline: Built a one-command GPU cluster pipeline that chains training sweeps, model selection, and testing on 12,000 retrieval prompts per model
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Looped Transformer Refiner for Satellite Image Segmentation} $|$ \emph{PyTorch, DINOv2}}{Fall 2026}
+      \resumeItemListStart
+        \resumeItem{Designed a 4.3M-parameter looped transformer that refines road masks from a frozen DINOv2 baseline (team of 3), raising validation Boundary IoU from 10.1 to 17.7; tied for 1st on the class test leaderboard}
+        %\resumeItem{Designed a 4.3M-parameter looped transformer that refines road masks from a frozen DINOv2 baseline, improving validation segmentation quality from 55.6 to 61.7 and Boundary IoU from 10.1 to 17.7}
+        %\resumeItem{Tied for 1st on the class test leaderboard with two other teams, with the most consistent loop improvement of the three}
+        \resumeItem{Discovered models gaming a topology loss (clDice) with one-pixel holes that raised the score without connecting roads}
+        %\resumeItem{Built diagnostics and visualizations of model performance, revealing that models trained with a topology loss (clDice) gamed it with one-pixel holes}
+        \resumeItem{Built the team's config-driven PyTorch pipeline, enabling ablations and rapid architecture iteration}
+        %\resumeItem{Restructured team code into a config-driven PyTorch pipeline for controlled ablations across 90+ GPU runs}
+        %\resumeItem{Restructured the team's codebase into a config-driven PyTorch pipeline, enabling iterative development and controlled ablations across 90+ GPU cluster runs}
+        %\resumeItem{Paired a transformer for global context with a U-Net for road edges, conditioning the U-Net on the current prediction so each pass re-examines the image}
+        
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-------------------------------------------
+\end{document}
