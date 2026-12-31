@@ -64,7 +64,7 @@
 % Custom commands
 \newcommand{\resumeItem}[1]{
   \item{
-    {#1 \vspace{-3pt}}
+    {#1\par\vspace{-3pt}}
   }
 }
 
@@ -159,8 +159,8 @@
         \resumeItem{Built a real-time vector search application in Go and FAISS for a distributed dataflow system (paper under review), using HNSW to route inserts and queries to IVF clusters across nodes}
         \resumeItem{Embedded StackExchange posts with nomic-embed-text-v1.5 and clustered them into an 85M-event stream}
         \resumeItem{Ensured point-in-time correct retrieval with watermarks and timestamp filters, preventing temporal leakage}
-        \resumeItem{Designed and ran controlled AWS experiments with a research group, tuning cluster count, clusters probed, buffer size, and watermark interval to balance recall, latency, and throughput}
-        \resumeItem{Achieved over 6$\times$ the throughput of a distributed Milvus-based pipeline at equal recall (above 0.9 Recall@10), cutting p99 latency from about 2 s to under 30 ms}
+        \resumeItem{Conducted AWS experiments, tuning cluster count, clusters probed, and watermark interval for recall and throughput}
+        \resumeItem{Achieved over 6$\times$ the throughput of a distributed Milvus-based pipeline at equal recall (above 0.9 Recall@10)}
       \resumeItemListEnd
 
        \resumeSubheading
@@ -213,9 +213,16 @@
     \resumeProjectHeading
       {\textbf{Looped Transformer Refiner for Satellite Image Segmentation} $|$ \emph{PyTorch, DINOv2}}{Fall 2026}
       \resumeItemListStart
-        \resumeItem{Designed a 4.3M-parameter looped transformer in a team of 3 that refines road masks from a frozen DINOv2 baseline, improving validation segmentation quality from 55.6 to 61.7 and Boundary IoU from 10.1 to 17.7}
-        \resumeItem{Discovered that models trained with a topology loss (clDice) gamed it with one-pixel holes; removed it from training}
-        \resumeItem{Attributed a validation-test gap to neighboring images leaking across random folds, as tiles had no city labels}
+        \resumeItem{Designed a 4.3M-parameter looped transformer that refines road masks from a frozen DINOv2 baseline (team of 3), raising validation Boundary IoU from 10.1 to 17.7; tied for 1st on the class test leaderboard}
+        %\resumeItem{Designed a 4.3M-parameter looped transformer that refines road masks from a frozen DINOv2 baseline, improving validation segmentation quality from 55.6 to 61.7 and Boundary IoU from 10.1 to 17.7}
+        %\resumeItem{Tied for 1st on the class test leaderboard with two other teams, with the most consistent loop improvement of the three}
+        \resumeItem{Discovered models gaming a topology loss (clDice) with one-pixel holes that raised the score without connecting roads}
+        %\resumeItem{Built diagnostics and visualizations of model performance, revealing that models trained with a topology loss (clDice) gamed it with one-pixel holes}
+        \resumeItem{Built the team's config-driven PyTorch pipeline, enabling ablations and rapid architecture iteration}
+        %\resumeItem{Restructured team code into a config-driven PyTorch pipeline for controlled ablations across 90+ GPU runs}
+        %\resumeItem{Restructured the team's codebase into a config-driven PyTorch pipeline, enabling iterative development and controlled ablations across 90+ GPU cluster runs}
+        %\resumeItem{Paired a transformer for global context with a U-Net for road edges, conditioning the U-Net on the current prediction so each pass re-examines the image}
+        
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
